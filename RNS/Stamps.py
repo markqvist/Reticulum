@@ -43,7 +43,7 @@ import multiprocessing
 from bisect import bisect_right
 
 WORKBLOCK_EXPAND_CHUNK      = 256
-WORKBLOCK_EXPAND_ROUNDS     = 3000
+WORKBLOCK_EXPAND_ROUNDS     = 0
 EXPAND_PROBE_COUNT          = 8
 RSTATE_MULTIPLIER           = 2
 STAMP_SIZE                  = 32
