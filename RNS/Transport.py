@@ -189,8 +189,8 @@ class Transport:
     INBOUND_IL_QUEUE_LENGTH     = 8
 
     STAMPS_ENABLED              = True         # Whether to check for and validate stamps on announces and path requests
-    STAMPS_ENFORCED             = False        # Whether to enforce stamp requirements
-    LR_STAMPS_ENFORCED          = False        # Whether to enforce link request stamp requirements
+    STAMPS_ENFORCED             = True         # Whether to enforce stamp requirements
+    LR_STAMPS_ENFORCED          = True         # Whether to enforce link request stamp requirements
     STAMP_DESTINATIONS          = True         # Whether to stamp destination announces emitted from this instance
     STAMP_PRS                   = True         # Whether to stamp path requests emitted from this instance
     STAMP_LRS                   = True         # Whether to stamp link requests emitted from this instance
