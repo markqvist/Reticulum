@@ -76,6 +76,7 @@ class InterfaceAnnouncer():
     JOB_INTERVAL = 60
     DEFAULT_STAMP_VALUE = 16
     WORKBLOCK_EXPAND_ROUNDS = 0
+    WORKBLOCK_EXPAND_ROUNDS_LEGACY = 20
 
     DISCOVERABLE_INTERFACE_TYPES = ["BackboneInterface", "TCPServerInterface", "TCPClientInterface",
                                     "RNodeInterface", "WeaveInterface", "I2PInterface", "KISSInterface"]
@@ -325,14 +326,14 @@ class InterfaceAnnounceHandler:
                         infohash  = RNS.Identity.full_hash(packed)
 
                         # Transitory mechanism, check non-expanded workblock validity first.
-                        workblock_ne  = self.stamper.stamp_workblock(infohash, expand_rounds=0)
+                        workblock_ne  = self.stamper.stamp_workblock(infohash, expand_rounds=InterfaceAnnouncer.WORKBLOCK_EXPAND_ROUNDS)
                         valid_ne      = self.stamper.stamp_valid(stamp, self.required_value, workblock_ne)
                         if valid_ne:
                             value     = self.stamper.stamp_value(workblock_ne, stamp)
                             valid     = valid_ne
 
                         else:
-                            workblock = self.stamper.stamp_workblock(infohash, expand_rounds=InterfaceAnnouncer.WORKBLOCK_EXPAND_ROUNDS)
+                            workblock = self.stamper.stamp_workblock(infohash, expand_rounds=InterfaceAnnouncer.WORKBLOCK_EXPAND_ROUNDS_LEGACY)
                             value     = self.stamper.stamp_value(workblock, stamp)
                             valid     = self.stamper.stamp_valid(stamp, self.required_value, workblock)
 
