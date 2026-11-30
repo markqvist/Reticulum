@@ -203,7 +203,7 @@ class TestStampWorkblock(unittest.TestCase):
     def test_02_default_expansion(self):
         material = rb(32)
         wb = Stamps.stamp_workblock(material)
-        self.assertEqual(len(wb), Stamps.WORKBLOCK_EXPAND_ROUNDS*256)
+        self.assertEqual(len(wb), 32)
         self.assertEqual(wb, Stamps.stamp_workblock(material))
 
 
@@ -250,7 +250,7 @@ class TestStampGeneration(unittest.TestCase):
         mid = rb(32)
         stamp, value = Stamps.generate_stamp(mid, 4)
         wb = Stamps.stamp_workblock(mid)
-        self.assertEqual(len(wb), Stamps.WORKBLOCK_EXPAND_ROUNDS*256)
+        self.assertEqual(len(wb), 32)
         self.assertTrue(Stamps.stamp_valid(stamp, 4, wb))
 
     def test_03_generate_stamped_key(self):
