@@ -9,6 +9,7 @@ This release activates full network stamp enforcement, and moves all current sta
 - Added throttling and deduplication of timebase-equivalent local announce emissions
 - Added legacy interface discovery stamp format compatibility
 - Added requirement of explicit `static_transport_identity` configuration to allow discoveryable interfaces on non-transport instances
+- Optimized `Link` packet callback handling
 - Fixed a potential race condition in Resource initialization and registration
 
 **Verified Retrieval**
